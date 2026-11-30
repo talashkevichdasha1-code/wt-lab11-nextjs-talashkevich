@@ -1,110 +1,181 @@
 
 import Link from "next/link";
 
-const advantages = [
+const directions = [
   {
     number: "01",
-    title: "Современные технологии",
+    title: "Участники",
     description:
-      "Сайт разработан с использованием React и Next.js — современных инструментов веб-разработки.",
+      "Ведение информации о клиентах клуба, просмотр профилей и управление участниками.",
   },
   {
     number: "02",
-    title: "Удобная структура",
+    title: "Тренеры",
     description:
-      "Понятная навигация, каталог товаров и единый стиль оформления помогают легко ориентироваться на сайте.",
+      "Информация о специалистах клуба и их участии в тренировочном процессе.",
   },
   {
     number: "03",
-    title: "Адаптивный дизайн",
+    title: "Абонементы",
     description:
-      "Интерфейс предусматривает комфортное использование сайта на компьютерах, планшетах и смартфонах.",
+      "Различные варианты посещения клуба с учётом срока действия и возможностей.",
   },
+  {
+    number: "04",
+    title: "Тренировки",
+    description:
+      "Организация занятий и удобная структура тренировочного процесса.",
+  },
+];
+
+const technologies = [
+  { name: "NEXT.JS", description: "Фреймворк веб-приложения" },
+  { name: "REACT", description: "Создание пользовательского интерфейса" },
+  { name: "TYPESCRIPT", description: "Типизация и надёжность кода" },
+  { name: "CSS", description: "Стилизация и адаптивный дизайн" },
 ];
 
 export default function About() {
   return (
-    <main className="about-page">
-      <section className="about-hero container">
-        <span className="eyebrow">ЗНАКОМСТВО С TECHSTORE</span>
-        <h1>
-          Технологии,
-          <br />
-          которые делают жизнь
-          <br />
-          <span>проще.</span>
-        </h1>
-        <p>
-          TECHSTORE — учебный проект интернет-магазина
-          электроники, созданный для демонстрации
-          возможностей современных веб-технологий.
-        </p>
-        <Link href="/products" className="primary-button">
-          Перейти в каталог →
-        </Link>
-      </section>
-
-      <section className="about-story container">
-        <div className="about-story-heading">
-          <span className="eyebrow">НАША ИДЕЯ</span>
-          <h2>Больше, чем просто каталог товаров</h2>
-        </div>
-
-        <div className="about-story-text">
-          <p>
-            Главная цель проекта — показать, как можно
-            создать современное веб-приложение с удобным
-            интерфейсом, логичной структурой и понятной
-            навигацией.
+    <main className="about-fitness">
+      <section className="about-fitness-hero">
+        <div className="about-fitness-container">
+          <p className="eyebrow">
+            <span className="eyebrow-line" />
+            FITNESS CLUB / ABOUT US
           </p>
-          <p>
-            В основе TECHSTORE лежит концепция магазина
-            электроники. Пользователь может просматривать
-            ассортимент, знакомиться с товарами и
-            перемещаться между разделами сайта.
-          </p>
-        </div>
-      </section>
 
-      <section className="about-advantages container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">НАШИ ПРИНЦИПЫ</span>
-            <h2>Что важно в TECHSTORE</h2>
+          <h1>
+            БОЛЬШЕ, ЧЕМ
+            <br />
+            <span>ПРОСТО ФИТНЕС.</span>
+          </h1>
+
+          <p className="about-fitness-intro">
+            FITNESS CLUB — современное пространство для
+            тренировок и развития, а также информационная
+            система для удобного управления работой клуба.
+          </p>
+
+          <Link href="/products" className="btn-lime">
+            Посмотреть абонементы →
+          </Link>
+
+          <div className="about-fitness-label">
+            <span>FC</span>
+            <span>ТВОЯ ТЕРРИТОРИЯ СИЛЫ</span>
           </div>
         </div>
+      </section>
 
-        <div className="advantages-grid">
-          {advantages.map((item) => (
-            <article className="advantage-card" key={item.number}>
-              <span className="advantage-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
+      <section className="about-fitness-container about-mission">
+        <div className="about-section-title">
+          <p className="eyebrow">
+            <span className="eyebrow-line" />
+            НАША ИДЕЯ
+          </p>
+          <h2>
+            КЛУБ, В КОТОРОМ
+            <br />
+            <span>ВСЁ ПОД КОНТРОЛЕМ.</span>
+          </h2>
+        </div>
+
+        <div className="about-mission-text">
+          <p>
+            Главная идея FITNESS CLUB — объединить
+            возможности фитнес-клуба и удобную систему
+            управления его основными процессами.
+          </p>
+          <p>
+            Система позволяет работать с информацией
+            об участниках, тренерах, абонементах
+            и тренировочных занятиях. Это помогает
+            организовать данные и упростить работу
+            с информацией клуба.
+          </p>
+        </div>
+      </section>
+
+      <section className="about-directions">
+        <div className="about-fitness-container">
+          <div className="about-section-heading">
+            <div>
+              <p className="eyebrow">
+                <span className="eyebrow-line" />
+                ВОЗМОЖНОСТИ СИСТЕМЫ
+              </p>
+              <h2>ЧТО ЕСТЬ В FITNESS CLUB</h2>
+            </div>
+
+            <span className="about-section-count">04 / MODULES</span>
+          </div>
+
+          <div className="about-directions-grid">
+            {directions.map((item) => (
+              <article className="about-direction-card" key={item.number}>
+                <span className="about-direction-number">
+                  {item.number}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="about-direction-arrow">↗</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-fitness-container about-tech">
+        <div>
+          <p className="eyebrow">
+            <span className="eyebrow-line" />
+            ТЕХНОЛОГИИ ПРОЕКТА
+          </p>
+          <h2>
+            СОЗДАНО
+            <br />
+            <span>С ПОМОЩЬЮ</span>
+            <br />
+            СОВРЕМЕННЫХ
+            <br />
+            ТЕХНОЛОГИЙ.
+          </h2>
+        </div>
+
+        <div className="about-tech-list">
+          {technologies.map((technology, index) => (
+            <div className="about-tech-item" key={technology.name}>
+              <span>0{index + 1}</span>
+              <div>
+                <strong>{technology.name}</strong>
+                <p>{technology.description}</p>
+              </div>
+              <span className="about-tech-arrow">↗</span>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="about-tech container">
+      <section className="about-fitness-container about-final-cta">
         <div>
-          <span className="eyebrow">ТЕХНОЛОГИИ ПРОЕКТА</span>
-          <h2>Создано на базе современных инструментов</h2>
+          <p className="eyebrow">
+            <span className="eyebrow-line" />
+            FITNESS CLUB
+          </p>
+          <h2>
+            ГОТОВ НАЧАТЬ
+            <br />
+            <span>СВОЙ ПУТЬ?</span>
+          </h2>
+          <p>
+            Ознакомься с доступными абонементами
+            и возможностями клуба.
+          </p>
         </div>
 
-        <div className="tech-list">
-          <div><strong>Next.js</strong><span>Фреймворк для разработки веб-приложений</span></div>
-          <div><strong>React</strong><span>Библиотека для создания интерфейсов</span></div>
-          <div><strong>TypeScript</strong><span>Типизация и надёжность кода</span></div>
-          <div><strong>CSS</strong><span>Оформление и адаптивная вёрстка</span></div>
-        </div>
-      </section>
-
-      <section className="about-cta container">
-        <span className="eyebrow">TECHSTORE</span>
-        <h2>Откройте каталог техники</h2>
-        <p>Познакомьтесь с ассортиментом нашего учебного магазина.</p>
-        <Link href="/products" className="primary-button">
-          Смотреть товары →
+        <Link href="/products" className="btn-lime">
+          Перейти к абонементам →
         </Link>
       </section>
     </main>

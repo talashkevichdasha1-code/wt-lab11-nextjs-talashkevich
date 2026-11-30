@@ -1,38 +1,65 @@
 
 type ProductCardProps = {
-    name: string;
-    price: number;
-  };
-  
-  const productIcons: Record<string, string> = {
-    Ноутбук: "💻",
-    Мышь: "🖱️",
-    Клавиатура: "⌨️",
-  };
-  
-  export default function ProductCard({
-    name,
-    price,
-  }: ProductCardProps) {
-    return (
-      <article className="product-card">
-        <div className="product-image">
-          <span className="product-category">TECHSTORE</span>
-          <span className="product-emoji">
-            {productIcons[name] || "📦"}
-          </span>
-        </div>
-  
-        <div className="product-info">
-          <span className="product-label">ЭЛЕКТРОНИКА</span>
-          <h3>{name}</h3>
-  
-          <div className="product-bottom">
-            <strong>{price.toLocaleString("ru-RU")} BYN</strong>
-            <span className="product-arrow">↗</span>
-          </div>
-        </div>
-      </article>
-    );
-  }
-  
+  name: string;
+  category: string;
+  duration: string;
+  price: number;
+  description: string;
+  features: string[];
+  popular: boolean;
+};
+
+export default function ProductCard({
+  name,
+  category,
+  duration,
+  price,
+  description,
+  features,
+  popular,
+}: ProductCardProps) {
+  return (
+    <article
+      className={`membership-card ${
+        popular ? "membership-card-popular" : ""
+      }`}
+    >
+      <div className="membership-card-top">
+        <span className="membership-category">{category}</span>
+        {popular && <span className="membership-star">★</span>}
+      </div>
+
+      <div className="membership-name">{name}</div>
+
+      <p className="membership-description">{description}</p>
+
+      <div className="membership-duration">
+        <span>СРОК ДЕЙСТВИЯ</span>
+        <strong>{duration}</strong>
+      </div>
+
+      <div className="membership-price">
+        <strong>{price}</strong>
+        <span>BYN</span>
+      </div>
+
+      <div className="membership-divider" />
+
+      <span className="membership-includes">ЧТО ВХОДИТ</span>
+
+      <ul className="membership-features">
+        {features.map((feature) => (
+          <li key={feature}>
+            <span>✓</span>
+            {feature}
+          </li>
+        ))}
+      </ul>
+
+      <div className="membership-card-bottom">
+        <span>FITNESS CLUB</span>
+        <span>#{String(price).padStart(3, "0")}</span>
+      </div>
+    </article>
+  );
+}

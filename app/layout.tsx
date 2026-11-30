@@ -4,9 +4,9 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TECHSTORE — Магазин электроники",
+  title: "FITNESS CLUB",
   description:
-    "Современный магазин техники и электроники. Устройства для работы, учёбы и отдыха.",
+    "Система управления фитнес-клубом: участники, тренеры, абонементы и тренировки.",
 };
 
 export default function RootLayout({
@@ -18,28 +18,31 @@ export default function RootLayout({
     <html lang="ru">
       <body>
         <header className="site-header">
-          <div className="header-inner">
-            <Link href="/" className="logo">
-              TECH<span>STORE.</span>
+          <div className="site-container header-inner">
+            <Link href="/" className="site-brand">
+              <span className="brand-icon">FC</span>
+              <span>FITNESS CLUB</span>
             </Link>
 
-            <nav className="nav">
+            <nav className="site-nav-links">
               <Link href="/">Главная</Link>
-              <Link href="/products">Каталог</Link>
-              <Link href="/about">О магазине</Link>
+              <Link href="/about">О клубе</Link>
+              <Link href="/products">Абонементы</Link>
             </nav>
 
-            <Link href="/products" className="header-button">
-              Каталог товаров →
-            </Link>
+            <span className="site-tagline">
+              Тренируйся. Развивайся. Достигай.
+            </span>
           </div>
         </header>
 
-        {children}
+        <main>{children}</main>
 
         <footer className="site-footer">
-          <p>© 2026 TECHSTORE. Все права защищены.</p>
-          <p>Современные технологии для вашей жизни.</p>
+          <div className="site-container footer-content">
+            <span>© 2026 FITNESS CLUB</span>
+            <span>СПОРТИВНЫЙ КЛУБ</span>
+          </div>
         </footer>
       </body>
     </html>
